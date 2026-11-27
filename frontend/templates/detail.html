@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ operator.operator_name }}{% endblock %}
+
+{% block content %}
+<h1>{{ operator.operator_name }}</h1>
+<img src="{{ operator.image_of_operator }}" alt="{{ operator.operator_name }}" width="200">
+<p><strong>Real name:</strong> {{ operator.real_name }}</p>
+<p><strong>Faction:</strong> {{ operator.faction }}</p>
+<p><strong>Nationality:</strong> {{ operator.nationality }}</p>
+<p><strong>Language:</strong> {{ operator.language }}</p>
+<p><strong>Available in bundles:</strong> {{ "Yes" if operator.is_available else "No" }}</p>
+
+<a href="{{ url_for('edit', operator_id=operator.id) }}">Edit</a>
+<form method="post" action="{{ url_for('delete', operator_id=operator.id) }}" style="display:inline">
+    <button type="submit">Delete</button>
+</form>
+<p><a href="{{ url_for('index') }}">Back to all operators</a></p>
+{% endblock %}

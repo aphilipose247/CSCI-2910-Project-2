@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}All Operators{% endblock %}
+
+{% block content %}
+<h1>All Operators</h1>
+<table>
+    <tr>
+        <th>Image</th>
+        <th>Operator</th>
+        <th>Faction</th>
+        <th>Available in Bundles</th>
+        <th>Actions</th>
+    </tr>
+    {% for op in operators %}
+    <tr>
+        <td><img src="{{ op.image_of_operator }}" alt="{{ op.operator_name }}" width="60"></td>
+        <td><a href="{{ url_for('detail', operator_id=op.id) }}">{{ op.operator_name }}</a></td>
+        <td>{{ op.faction }}</td>
+        <td>{{ "Yes" if op.is_available else "No" }}</td>
+        <td>
+            <a href="{{ url_for('edit', operator_id=op.id) }}">Edit</a>
+            <form method="post" action="{{ url_for('delete', operator_id=op.id) }}" style="display:inline">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5">No operators yet.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

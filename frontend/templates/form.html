@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<h1>{{ title }}</h1>
+<form method="post">
+    <p>
+        <label>Operator name</label><br>
+        <input name="operator_name" value="{{ operator.operator_name if operator else '' }}" required>
+    </p>
+    <p>
+        <label>Real name</label><br>
+        <input name="real_name" value="{{ operator.real_name if operator else '' }}" required>
+    </p>
+    <p>
+        <label>Faction</label><br>
+        <input name="faction" value="{{ operator.faction if operator else '' }}" required>
+    </p>
+    <p>
+        <label>Nationality</label><br>
+        <input name="nationality" value="{{ operator.nationality if operator else '' }}" required>
+    </p>
+    <p>
+        <label>Language</label><br>
+        <input name="language" value="{{ operator.language if operator else '' }}" required>
+    </p>
+    <p>
+        <label>Image URL</label><br>
+        <input name="image_of_operator" value="{{ operator.image_of_operator if operator else '' }}" required>
+    </p>
+    <p>
+        <label>
+            <input type="checkbox" name="is_available" {% if operator and operator.is_available %}checked{% endif %}>
+            Available in bundles
+        </label>
+    </p>
+    <button type="submit">Save</button>
+    <a href="{{ url_for('index') }}">Cancel</a>
+</form>
+{% endblock %}
